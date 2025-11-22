@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LinenShop — Главная</title>
+  <link rel="stylesheet" th:href="@{/css/linen-modern.css}">
+</head>
+<body>
+<header class="header">
+  <div class="container" style="display:flex;gap:16px;align-items:center;justify-content:space-between;">
+    <div class="brand">LINENSHOP</div>
+    <nav class="nav" style="display:flex;gap:16px;align-items:center;">
+      <a th:href="@{/shop}">Каталог</a>
+      <a th:href="@{/user/orders}">Мои заказы</a>
+      <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}" style="display:flex;gap:12px;">
+        <a th:href="@{/users}">Пользователи</a>
+        <a th:href="@{/products}">Товары</a>
+        <a th:href="@{/orders}">Заказы</a>
+        <a th:href="@{/categories}">Категории</a>
+        <a th:href="@{/brands}">Бренды</a>
+      </div>
+      <a th:href="@{/shop/cart}" class="btn btn-outline">Корзина</a>
+      <form th:if="${#authorization.expression('isAuthenticated()')}"
+            th:action="@{/logout}" method="post" style="margin:0;">
+        <button type="submit" class="btn btn-outline">Выйти</button>
+      </form>
+      <a th:unless="${#authorization.expression('isAuthenticated()')}"
+         th:href="@{/login}" class="btn btn-outline">Войти</a>
+    </nav>
+  </div>
+</header>
+
+<main class="content">
+  <section class="hero">
+    <div class="container">
+      <h1>Постельное бельё для уютного сна</h1>
+      <p>Натуральные ткани, продуманные размеры и спокойные оттенки на каждый день.</p>
+      <p style="margin-top:16px">
+        <a th:href="@{/shop}" class="btn">Перейти в каталог</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="margin-bottom:24px">
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Натуральные материалы</h3>
+        <p class="muted">Хлопок, сатин, поплин и лён. Только проверенные производители.</p>
+      </div>
+      <div class="card">
+        <h3>Быстрая доставка</h3>
+        <p class="muted">Отправка в день заказа. Оплата картой/СБП, возврат 14 дней.</p>
+      </div>
+      <div class="card">
+        <h3>Подбор по размеру</h3>
+        <p class="muted">Подскажем подходящий комплект под матрас и подушки.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="margin-bottom:32px">
+    <h2 style="margin:8px 0 16px">Категории</h2>
+    <div class="grid cols-3">
+      <a th:href="@{/shop(category='sheets')}" class="card">
+        <img src="/pic/linen_sheets.svg" alt="Простыни"><div class="category-pill">Простыни</div>
+      </a>
+      <a th:href="@{/shop(category='duvetcovers')}" class="card">
+        <img src="/pic/linen_duvetcovers.svg" alt="Пододеяльники"><div class="category-pill">Пододеяльники</div>
+      </a>
+      <a th:href="@{/shop(category='pillowcases')}" class="card">
+        <img src="/pic/linen_pillowcases.svg" alt="Наволочки"><div class="category-pill">Наволочки</div>
+      </a>
+      <a th:href="@{/shop(category='bedsets')}" class="card">
+        <img src="/pic/linen_bedsets.svg" alt="Комплекты"><div class="category-pill">Комплекты</div>
+      </a>
+      <a th:href="@{/shop(category='blankets')}" class="card">
+        <img src="/pic/linen_blankets.svg" alt="Одеяла"><div class="category-pill">Одеяла</div>
+      </a>
+      <a th:href="@{/shop(category='protectors')}" class="card">
+        <img src="/pic/linen_protectors.svg" alt="Наматрасники"><div class="category-pill">Наматрасники</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="container" style="margin-bottom:40px">
+    <div class="card" style="display:flex;gap:16px;align-items:center;justify-content:space-between">
+      <div>
+        <h3>Подписка на акции</h3>
+        <p class="muted">Редко и по делу — только лучшие предложения.</p>
+      </div>
+      <form onsubmit="return false" style="display:flex;gap:8px">
+        <input type="email" placeholder="Ваш email" style="padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;min-width:260px">
+        <button class="btn" type="submit">Подписаться</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>© 2025 LinenShop</div>
+    <div>Контакты: +7 (900) 555‑55‑55 · <a href="mailto:support@linenshop.com">support@linenshop.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

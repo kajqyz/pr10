@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Связи товаров и заказов</title>
+  <link rel="stylesheet" th:href="@{/css/linen-modern.css}">
+</head>
+<body><main class="content">
+<header>
+  <a href="/home">back</a>
+</header>
+<h1>Управление связями товаров и заказов</h1>
+
+<form action="/product-orders/add" method="post">
+  <h2>Добавить новую связь:</h2>
+  <div>
+    <label>Товар:</label>
+    <select name="productId" required>
+      <option value="">Выберите товар</option>
+      <th:block th:each="product : ${products}">
+        <option th:value="${product.id}" th:text="${product.productTitle}"></option>
+      </th:block>
+    </select>
+  </div>
+
+  <div>
+    <label>Заказ:</label>
+    <select name="orderId" required>
+      <option value="">Выберите заказ</option>
+      <th:block th:each="order : ${orders}">
+        <option th:value="${order.id}" th:text="'Заказ #' + ${order.id}"></option>
+      </th:block>
+    </select>
+  </div>
+
+  <div>
+    <label>Количество:</label>
+    <input type="number" name="quantity" placeholder="Количество" min="1" required>
+  </div>
+
+  <button type="submit">Добавить связь</button>
+</form>
+
+<div class="search-forms">
+  <form action="/product-orders/searchById" method="get">
+    <h3>Поиск по ID связи:</h3>
+    <input type="number" name="id" placeholder="ID связи" required>
+    <button type="submit">Найти</button>
+  </form>
+
+  <form action="/product-orders/searchByOrderId" method="get">
+    <h3>Поиск по заказу:</h3>
+    <input type="number" name="orderId" placeholder="ID заказа" required>
+    <button type="submit">Найти</button>
+  </form>
+
+  <form action="/product-orders/searchByProductId" method="get">
+    <h3>Поиск по товару:</h3>
+    <input type="number" name="productId" placeholder="ID товара" required>
+    <button type="submit">Найти</button>
+  </form>
+</div>
+
+<h2>Список связей:</h2>
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Товар</th>
+    <th>Заказ</th>
+    <th>Количество</th>
+    <th>Действия</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="productOrder : ${productOrders}">
+    <td th:text="${productOrder.id}"></td>
+    <td th:text="${productOrder.productTitle} + ' (ID: ' + ${productOrder.productId} + ')'"></td>
+    <td th:text="'Заказ #' + ${productOrder.orderId}"></td>
+    <td th:text="${productOrder.quantity}"></td>
+    <td>
+      <form action="/product-orders/update" method="post" style="display:inline;">
+        <input type="hidden" name="id" th:value="${productOrder.id}"/>
+        <input type="number" name="quantity" th:value="${productOrder.quantity}" min="1" required style="width: 60px;"/>
+        <button type="submit">Обновить</button>
+      </form>
+      <form action="/product-orders/delete" method="post" style="display:inline;">
+        <input type="hidden" name="id" th:value="${productOrder.id}"/>
+        <button type="submit">Удалить</button>
+      </form>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<div th:if="${totalPages > 0}" class="pagination">
+  <span>Страницы: </span>
+  <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+    <a th:href="@{/product-orders(page=${i}, size=${size})}"
+       th:text="${i + 1}"
+       th:class="${i == currentPage} ? 'active' : ''"></a>
+  </th:block>
+</div>
+
+<div th:if="${productOrders.isEmpty()}">
+  <p>Связи между товарами и заказами не найдены.</p>
+</div>
+
+</main>
+<footer class="footer"><div class="container"><div>© 2025 LinenShop</div><div>Контакты: +7 (900) 555‑55‑55 · <a href="mailto:support@linenshop.com">support@linenshop.com</a></div></div></footer></body></html>

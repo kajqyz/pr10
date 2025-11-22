@@ -1,0 +1,18 @@
+package com.website.linenshop.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class MainController {
+
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/login";
+    }
+
+    @GetMapping("/mainpage")
+    public String mainPage() {
+        return "mainpage";
+    }
+}

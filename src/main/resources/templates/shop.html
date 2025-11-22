@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>LinenShop — Каталог</title>
+  <link rel="stylesheet" th:href="@{/css/linen-modern.css}">
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="brand">LINENSHOP</div>
+    <nav class="nav">
+      <a th:href="@{/mainpage}">Главная</a>
+      <a th:href="@{/shop}">Каталог</a>
+      <a th:href="@{/user/orders}">Мои заказы</a>
+      <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}" style="display:flex;gap:12px;">
+        <a th:href="@{/users}">Пользователи</a>
+        <a th:href="@{/products}">Товары</a>
+        <a th:href="@{/orders}">Заказы</a>
+      </div>
+      <a th:href="@{/shop/cart}" class="btn btn-outline">Корзина</a>
+      <form th:if="${#authorization.expression('isAuthenticated()')}"
+            th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit" class="btn btn-outline">Выйти</button>
+      </form>
+      <a th:unless="${#authorization.expression('isAuthenticated()')}"
+         th:href="@{/login}" class="btn btn-outline">Войти</a>
+    </nav>
+  </div>
+</header>
+
+<main class="content"><div class="container hero">
+  <h1>Товары</h1>
+  <p>Найдите подходящее постельное бельё по размеру, материалу и цвету.</p>
+</div>
+
+<div class="container">
+  <div class="grid cols-3">
+    <div class="card" th:each="product : ${products}">
+      <img th:if="${product.imagePath != null}" th:src="@{${product.imagePath}}" alt="Фото товара">
+      <img th:if="${product.imagePath == null}" src="/pic/linen_bedsets.svg" alt="Товар">
+      <h3 th:text="${product.productTitle}">Название товара</h3>
+      <div class="price"><span th:text="${product.price}">1990</span> ₽</div>
+      <div class="badge">В наличии: <span th:text="${product.quantity}">0</span> шт.</div>
+      <p class="muted">Бренд: <span th:text="${product.brandName != null ? product.brandName : '—'}">NoBrand</span></p>
+      <p class="muted">Категория: <span th:text="${product.categoryName != null ? product.categoryName : '—'}">Sheets</span></p>
+      <form th:action="@{/shop/addToCart}" method="post" class="add-to-cart">
+        <input type="hidden" name="productId" th:value="${product.id}"/>
+        <input type="hidden" name="category" th:value="${param.category}"/>
+        <input class="qty" type="number" name="quantity" value="1" min="1" step="1" required>
+        <button class="btn" type="submit">В корзину</button>
+      </form>
+    </div>
+  </div>
+</div></main>
+
+<footer class="footer">
+  <div class="container">
+    <div>© 2025 LinenShop</div>
+    <div>Контакты: +7 (900) 555‑55‑55 · <a href="mailto:support@linenshop.com">support@linenshop.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

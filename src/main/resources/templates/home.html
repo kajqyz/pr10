@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Главная</title>
+  <link rel="stylesheet" th:href="@{/css/linen-modern.css}">
+</head>
+<body><main class="content">
+<h1>Home page</h1>
+<div class="user-info" th:if="${#authorization.expression('isAuthenticated()')}">
+  <p>Вы вошли как: <span th:text="${#authentication.name}"></span></p>
+  <p>Роль: <span th:text="${#authentication.authorities}"></span></p>
+  <form th:action="@{/logout}" method="post">
+    <button type="submit" class="btn-logout">Выйти</button>
+  </form>
+</div>
+<div class="user-info" th:unless="${#authorization.expression('isAuthenticated()')}">
+  <p>Вы вошли как: Гость</p>
+  <a th:href="@{/login}" class="btn">Войти</a>
+</div>
+<nav>
+  <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+    <a th:href="@{/users}">Управление пользователями</a>
+    <a th:href="@{/roles}">Управление ролями</a>
+  </div>
+  <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+    <a th:href="@{/product-orders}">Управление товарами и заказами</a>
+    <a th:href="@{/products}">Управление товарами</a>
+    <a th:href="@{/categories}">Управление категориями</a>
+    <a th:href="@{/brands}">Управление брендами</a>
+  </div>
+  <div th:if="${#authorization.expression('isAuthenticated()')}">
+    <a th:href="@{/reviews}">Управление отзывами</a>
+    <a th:href="@{/orders}">Управление заказами</a>
+    <a th:href="@{/payments}">Управление оплатой</a>
+  </div>
+</nav>
+</main>
+<footer class="footer"><div class="container"><div>© 2025 LinenShop</div><div>Контакты: +7 (900) 555‑55‑55 · <a href="mailto:support@linenshop.com">support@linenshop.com</a></div></div></footer></body></html>
